@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Suivi colis - Bureau</title>
+    <style>
+        body { margin:0; font-family: Arial, Helvetica, sans-serif; background:#f4f6f8; color:#111827; }
+        header { background:#111827; color:white; padding:20px 32px; font-size:28px; font-weight:800; }
+        main { padding:28px; max-width:1400px; margin:auto; }
+        .card { background:white; border-radius:18px; padding:22px; box-shadow:0 8px 24px rgba(0,0,0,.08); margin-bottom:24px; }
+        h2 { margin-top:0; }
+        form.grid { display:grid; grid-template-columns:1fr 1.4fr 1.8fr auto; gap:12px; align-items:end; }
+        label { font-weight:700; display:block; margin-bottom:6px; }
+        input, textarea { width:100%; box-sizing:border-box; font-size:18px; padding:13px; border:1px solid #d1d5db; border-radius:12px; }
+        textarea { min-height:52px; resize:vertical; }
+        button { border:0; border-radius:12px; padding:13px 18px; font-size:17px; font-weight:800; cursor:pointer; }
+        .add { background:#2563eb; color:white; height:52px; }
+        table { width:100%; border-collapse:separate; border-spacing:0 10px; }
+        th { text-align:left; font-size:16px; color:#4b5563; padding:8px; }
+        td { background:white; padding:14px 8px; font-size:18px; vertical-align:top; }
+        tr td:first-child { border-radius:14px 0 0 14px; padding-left:16px; font-weight:800; }
+        tr td:last-child { border-radius:0 14px 14px 0; }
+        .badge { display:inline-block; padding:8px 12px; border-radius:999px; color:white; font-weight:900; }
+        .todo { background:#dc2626; }
+        .done { background:#16a34a; }
+        .btn-green { background:#16a34a; color:white; }
+        .btn-red { background:#dc2626; color:white; }
+        .btn-gray { background:#e5e7eb; color:#111827; }
+        .actions { display:flex; gap:8px; flex-wrap:wrap; }
+        .screenlink { color:#93c5fd; font-size:16px; margin-left:20px; }
+        @media (max-width: 900px) { form.grid { grid-template-columns:1fr; } }
+    </style>
+</head>
+<body>
+<header>
+    Suivi colis - Bureau
+    <a class="screenlink" href="/ecran" target="_blank">Ouvrir écran magasin</a> <a class="screenlink" href="/logout">Déconnexion</a>
+</header>
+<main>
+    <section class="card">
+        <h2>Ajouter un envoi</h2>
+        <form class="grid" method="post" action="/ajouter">
+            <div><label>Client</label><input name="client" required></div>
+            <div><label>Adresse</label><textarea name="adresse" required></textarea></div>
+            <div><label>Colis / contenu / références</label><textarea name="contenu" required></textarea></div>
+            <button class="add" type="submit">Ajouter</button>
+        </form>
+    </section>
+
+    <table>
+        <thead><tr><th>Client</th><th>Adresse</th><th>Colis</th><th>Statut</th><th>Action</th></tr></thead>
+        <tbody>
+        {% for c in colis %}
+        <tr>
+            <td>{{ c.client }}</td>
+            <td>{{ c.adresse }}</td>
+            <td>{{ c.contenu }}</td>
+            <td><span class="badge {{ 'done' if c.statut == 'FAIT' else 'todo' }}">{{ c.statut }}</span></td>
+            <td>
+                <div class="actions">
+                    <form method="post" action="/statut/{{ c.id }}/fait"><button class="btn-green">Fait</button></form>
+                    <form method="post" action="/statut/{{ c.id }}/a_faire"><button class="btn-red">À faire</button></form>
+                    <form method="post" action="/supprimer/{{ c.id }}" onsubmit="return confirm('Supprimer cet envoi ?')"><button class="btn-gray">Supprimer</button></form>
+                </div>
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</main>
+</body>
+</html>

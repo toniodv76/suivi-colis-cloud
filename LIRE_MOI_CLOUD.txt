@@ -1,0 +1,34 @@
+SUIVI COLIS - VERSION CLOUD
+
+But : accès depuis n'importe où avec un lien internet.
+
+Fichiers importants :
+- app.py
+- requirements.txt
+- render.yaml
+- Procfile
+- templates/
+
+DEPLOIEMENT RENDER :
+1) Créer un compte GitHub.
+2) Créer un nouveau dépôt GitHub, exemple : suivi-colis-cloud.
+3) Envoyer tout le contenu de ce dossier dans le dépôt.
+4) Sur Render : New > Web Service > connecter le dépôt GitHub.
+5) Build command : pip install -r requirements.txt
+6) Start command : gunicorn app:app
+7) Variables d'environnement :
+   - ADMIN_PIN = ton code secret, exemple 2580
+   - SECRET_KEY = une longue phrase aléatoire
+8) Deploy.
+
+UTILISATION :
+- Bureau / téléphone : https://ton-lien-render.onrender.com
+- Ecran magasin : https://ton-lien-render.onrender.com/ecran
+
+RASPBERRY PLEIN ECRAN :
+chromium --kiosk --incognito https://ton-lien-render.onrender.com/ecran
+
+IMPORTANT STOCKAGE :
+Par défaut, sans base PostgreSQL persistante, les données peuvent être perdues si le service est redéployé ou redémarré selon l'hébergeur.
+Pour une vraie utilisation pro durable, ajouter une base PostgreSQL et mettre la variable DATABASE_URL dans Render.
+L'application est déjà compatible PostgreSQL.
